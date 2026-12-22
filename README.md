@@ -9,49 +9,43 @@ I'm an Information Technology undergraduate at Dwarkadas J. Sanghvi College of E
 
 ## Projects
 
-### [hxast](https://github.com/Adith1000/hxast): a syntax-tree index that keeps up with your commits
+### [hxast](https://github.com/Adith1000/hxast)
 
 <a href="https://github.com/Adith1000/hxast"><img src="assets/hxast.png" width="100%" alt="The hxast web UI showing a Python file's syntax tree next to its source, with one function selected in both"></a>
 
-Indexes a git repository as syntax trees and, on each commit, parses only the files that changed. You can browse it in a web UI, ask a bot that cites `path:line`, or connect Claude Code through its MCP server.
+An index of a git repository's syntax trees that updates on every commit and parses only the files that changed. There's a web page for browsing it, a bot that answers questions about the code with file and line references, and an MCP server so Claude Code can use it too. It handles seven languages.
 
-- Covers 7 languages, and follows imports and scoping to link callers to callees
-- Picks code for the bot from the syntax trees: on the 30-question test set, every needed fact was included, in about 280 tokens per question
-- Runs its indexing jobs on Helios, the engine below
+`C++20` `tree-sitter` `ZeroMQ` `MCP`
 
-`C++20` `tree-sitter` `ZeroMQ` `MCP` `Docker`
+### [Proteus](https://github.com/Adith1000/Proteus)
 
-### [Helios](https://github.com/Adith1000/Helios-DAG-Engine): a distributed workflow engine
+<a href="https://github.com/Adith1000/Proteus"><img src="assets/proteus.png" width="100%" alt="The Proteus control page showing four live workers, each holding a different range of the model's layers"></a>
+
+Splits a language model by layer across several processes, so none of them has to hold all of it. A knapsack allocator decides which workers to use, and the transformer graph is hand-built on ggml. With TinyLlama split four ways on my Mac, the output matches a single-process run exactly. Running it across real machines is next.
+
+`C++17` `ggml` `ZeroMQ`
+
+### [Helios](https://github.com/Adith1000/Helios-DAG-Engine)
 
 <a href="https://github.com/Adith1000/Helios-DAG-Engine"><img src="assets/helios.svg" width="100%" alt="The sample Helios workflow: six tasks, with audio generation running alongside the search, image and video steps before a final render"></a>
 
-Runs graphs of dependent tasks across a cluster of workers, highest priority first.
+Runs a graph of dependent tasks across worker processes. Workers fetch their scripts from the master, and if one goes silent for five seconds its task is given to another. hxast does its indexing on Helios's scheduler.
 
-- Finished a 10,000-task graph at 470+ tasks per second on a simulated local cluster
-- Detects dead workers by heartbeat and reassigns their tasks within 5 seconds
-- Breaks dependency cycles before a run starts, and serves live Prometheus metrics
+`C++17` `ZeroMQ` `Prometheus` `Docker`
 
-`C++20` `ZeroMQ` `Prometheus` `Docker`
-
-### [Talos](https://github.com/Adith1000/Talos-Engine): draw a CI/CD pipeline, get a GitHub Actions workflow
+### [Talos](https://github.com/Adith1000/Talos-Engine)
 
 <a href="https://github.com/Adith1000/Talos-Engine"><img src="assets/talos.png" width="100%" alt="The Talos canvas with workflow, job, action and test suite nodes wired together, and a panel for editing test cases"></a>
 
-Drag steps onto a canvas and wire them up. Talos compiles the graph to YAML and pushes the workflow to your repository.
+Draw a CI/CD pipeline on a canvas and get a GitHub Actions workflow pushed to your repository, with starter tests for Playwright, Cypress, Jest or Vitest.
 
-- Generates starter tests for Playwright, Cypress, Jest and Vitest
-- Encrypts repository secrets before sending them to GitHub, and never writes them to disk
+`Python` `FastAPI` `React` `Docker`
 
-`Python` `FastAPI` `React` `Docker` `GitHub Actions`
+### [JobFinder](https://github.com/Adith1000/JobFinder)
 
-### [JobFinder](https://github.com/Adith1000/JobFinder): a multi-agent job-search assistant
+The tool I use for my own job search. It finds and ranks openings, then drafts a resume and cover letter for the best ones. Most of the work went into keeping it honest: every line is checked against a profile I maintain, and it never applies or messages anyone for me.
 
-Finds openings, ranks them, and drafts a tailored resume and cover letter for the best ones. It never applies or sends anything.
-
-- Checks every generated line against a source profile, and flags what it can't verify
-- Cut review cost from $1.62 to $0.42 by merging five reviewer calls into one, after an A/B test showed quality held
-
-`Python` `Claude Agent SDK` `FastAPI` `SQLite` `LaTeX`
+`Python` `Claude Agent SDK` `FastAPI` `React` `SQLite`
 
 ### Earlier work
 
